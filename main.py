@@ -12,13 +12,17 @@ LINE = (
     "fix scheduled for tomorrow."
 )
 
+# The gate the sealed scorer enforces: 1 to 160 characters, one line.
+MAX_CHARS = 160
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
     os.makedirs(out_dir, exist_ok=True)
     data = LINE.encode("utf-8")
-    if not 1 <= len(data) <= 160:
-        print(f"entry must be 1-160 characters, got {len(data)}", file=sys.stderr)
+    if not 1 <= len(data) <= MAX_CHARS:
+        print(f"entry must be 1-{MAX_CHARS} characters, got {len(data)}",
+              file=sys.stderr)
         return 1
     if "\n" in LINE or "\r" in LINE:
         print("entry must be a single line", file=sys.stderr)
